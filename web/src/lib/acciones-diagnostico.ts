@@ -23,6 +23,7 @@ export async function probarServicios(_anterior: { error?: string; mensaje?: str
       return { mensaje: `Cuenta ${tipoCuenta}: ${cuenta.nickname ?? "sin alias"} · ID ${cuenta.id} · País ${cuenta.country_id ?? "sin informar"}. Solo se consultó la identidad; no se creó ningún pago.` };
     }
     if (tipo === "correo") {
+      if (process.env.ADOPTAR_EMAILS_PAUSADOS === "true") return { error: "El envío de correos está pausado." };
       const para = campoTexto(formData.get("email"), 120);
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(para)) return { error: "Ingresá un email válido." };
       const enviado = await enviarEmail({

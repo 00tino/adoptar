@@ -6,7 +6,8 @@ export const metadata: Metadata = { title: "Pruebas de servicios — Admin", rob
 
 export default async function PaginaDiagnostico() {
   const usuario = await usuarioActual();
-  const correo = process.env.GMAIL_APP_PASSWORD ? "Gmail SMTP configurado" : process.env.RESEND_API_KEY ? "Resend configurado" : "Sin proveedor de correo";
+  const correo = process.env.ADOPTAR_EMAILS_PAUSADOS === "true" ? "Envío de correos pausado"
+    : process.env.GMAIL_APP_PASSWORD ? "Gmail SMTP configurado" : process.env.RESEND_API_KEY ? "Resend configurado" : "Sin proveedor de correo";
   const monitoreo = process.env.ERROR_WEBHOOK_URL ? "Webhook configurado" : process.env.ERROR_ALERT_EMAIL ? "Alertas por email configuradas" : "Sin destino de monitoreo";
   return (
     <div className="mt-8">

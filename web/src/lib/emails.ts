@@ -70,6 +70,8 @@ export async function enviarEmail(opciones: {
   html: string;
   texto?: string;
 }) {
+  if (process.env.ADOPTAR_EMAILS_PAUSADOS === "true") return false;
+
   const texto = opciones.texto ?? htmlAPlano(opciones.html);
   // Gmail (reglas de remitentes 2024) espera List-Unsubscribe en automáticos.
   const headers = {
